@@ -41,12 +41,5 @@ public class ConsoleHelper {
         }
     }
 
-    public static void printLine() {
-        System.out.println("-----------------------------");
-    }
 
-    public static void pause() {
-        System.out.print("\nPress Enter to continue...");
-        sc.nextLine();
-    }
 }

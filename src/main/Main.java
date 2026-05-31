@@ -51,10 +51,10 @@ public class Main {
                         loggedIn = adminMenu();
                         break;
                     case "Doctor":
-                        loggedIn = doctorMenu();
+                        loggedIn = doctorMenu(session[0]);
                         break;
                     case "Patient":
-                        loggedIn = patientMenu();
+                        loggedIn = patientMenu(session[0]);
                         break;
                     default:
                         System.out.println("Unknown role.");
@@ -76,7 +76,7 @@ public class Main {
         System.out.println("5. Manage Appointments");
         System.out.println("6. Manage Billing");
         System.out.println("0. Logout");
-        ConsoleHelper.printLine();
+        System.out.println("-----------------------------");
 
         int choice = ConsoleHelper.getMenuChoice(0, 6);
         switch (choice) {
@@ -105,14 +105,14 @@ public class Main {
     }
 
     // ── Doctor Menu ──────────────────────────────────────────
-    static boolean doctorMenu() {
+    static boolean doctorMenu(String doctor_id) {
         System.out.println("\n--- Doctor Menu ---");
         System.out.println("1. View My Appointments");
         System.out.println("2. View Assigned Patients");
         System.out.println("3. Add Diagnosis");
         System.out.println("4. Add Prescription");
         System.out.println("0. Logout");
-        ConsoleHelper.printLine();
+        System.out.println("-----------------------------");
 
         int choice = ConsoleHelper.getMenuChoice(0, 4);
         switch (choice) {
@@ -123,10 +123,10 @@ public class Main {
                 PatientMenu.viewAll();
                 break;
             case 3:
-                MedicalMenu.addDiagnosis();
+                MedicalMenu.addDiagnosis(doctor_id);
                 break;
             case 4:
-                MedicalMenu.addPrescription();
+                MedicalMenu.addPrescription(doctor_id);
                 break;
             case 0:
                 return false;
@@ -135,7 +135,7 @@ public class Main {
     }
 
     // ── Patient Menu ─────────────────────────────────────────
-    static boolean patientMenu() {
+    static boolean patientMenu(String patient_id) {
         System.out.println("\n--- Patient Menu ---");
         System.out.println("1. View My Appointments");
         System.out.println("2. Book Appointment");
@@ -143,7 +143,7 @@ public class Main {
         System.out.println("4. View Medical Records");
         System.out.println("5. View My Bill");
         System.out.println("0. Logout");
-        ConsoleHelper.printLine();
+        System.out.println("-----------------------------");
 
         int choice = ConsoleHelper.getMenuChoice(0, 5);
         switch (choice) {
@@ -151,13 +151,13 @@ public class Main {
                 AppointmentMenu.viewAll();
                 break;
             case 2:
-                AppointmentMenu.book();
+                AppointmentMenu.book(patient_id);
                 break;
             case 3:
                 AppointmentMenu.cancel();
                 break;
             case 4:
-                MedicalMenu.viewRecords();
+                MedicalMenu.viewRecords(patient_id);
                 break;
             case 5:
                 BillingMenu.viewBill();
